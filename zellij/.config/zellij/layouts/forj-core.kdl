@@ -1,0 +1,8 @@
+layout {
+    pane split_direction="vertical" {
+        pane cwd="/home/mukund/workarea/getforj/core/forj-core" name="shell"
+        pane cwd="/home/mukund/workarea/getforj/core/forj-core" name="terminal" command="zsh" {
+            args "-c" "codium . && exec zsh"
+        }
+    }
+}
