@@ -1,1 +1,8 @@
+# Agent / tool state
 .antigravitycli/
+.claude/settings.local.json
+
+# Local-only files and secrets
+.localrc
+.env
+*.pem

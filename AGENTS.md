@@ -4,7 +4,20 @@ This repository manages personal dotfiles using **GNU Stow**. All configurations
 
 ## Core Mandates
 1. Layout in this project refers to zellij layouts
-2. Look in the zellij/ folder for zellinj layouts
+2. Look in the zellij/ folder for zellij layouts (`zellij/.config/zellij/layouts/`)
+
+### Packages
+
+Each top-level directory is a stow package:
+
+| Package | Contents | Stowed to |
+| --- | --- | --- |
+| `zsh/` | `shellrc`, `bash_aliases`, `zshrc_linux`, `zshrc_macos` | `~/.zsh/` |
+| `zellij/` | `config.kdl` and `layouts/*.kdl` | `~/.config/zellij/` |
+| `git/` | `.gitconfig` | `~/.gitconfig` |
+| `config/` | VS Code `settings.json` | `~/.config/Code/User/` |
+
+On the Linux machine only `zsh` and `zellij` are currently stowed. `~/.gitconfig` is a separate, real file there, so changes in `git/` have no effect until that package is stowed. The editor in use is VSCodium (`codium`), which reads `~/.config/VSCodium/User/`, not the `config/` package's path.
 
 ### Tooling & Management
 
@@ -16,12 +29,15 @@ This repository manages personal dotfiles using **GNU Stow**. All configurations
 
 ### OS-Specific Configurations
 
-- **Zsh**: Configuration is split between common settings (`zsh/.zsh/shellrc`) and OS-specific entry points (`zsh/.zsh/zshrc_linux` and `zsh/.zsh/zshrc_macos`).
-- **Detection**: When making changes to shell environments, identify if the change is global (put in `shellrc`) or platform-specific.
+- **Entry point**: `~/.zshrc` is not managed by this repository. On Linux it sources `~/.zsh/zshrc_linux`.
+- **Linux**: `zsh/.zsh/zshrc_linux` sources `shellrc` (common settings) and then `bash_aliases` (common aliases, including the zellij layout aliases).
+- **macOS**: `zsh/.zsh/zshrc_macos` holds only macOS-specific settings. It does not source `shellrc` or `bash_aliases` itself.
+- **Detection**: When making changes to shell environments, identify if the change is global (put in `shellrc`) or platform-specific (put in `zshrc_linux` or `zshrc_macos`).
+- **Optional tools**: Guard tool setup with an existence check (e.g., `if [ -d ... ]`), as `shellrc` does, so shells still start on machines without the tool.
 
 ### Security & Privacy
 
-- **No Secrets**: NEVER commit API keys, private tokens, passwords, or any sensitive credentials to this repository. Use external secret management or local-only files (e.g., `.localrc`) that are ignored by git.
+- **No Secrets**: NEVER commit API keys, private tokens, passwords, or any sensitive credentials to this repository. Use external secret management or local-only files that are ignored by git (`.localrc`, `.env`, `*.pem`). Nothing sources `.localrc` by default.
 
 ## Workflows
 
@@ -40,11 +56,10 @@ This repository manages personal dotfiles using **GNU Stow**. All configurations
 
 ### Verifying Changes
 
-- After making changes to shell configurations, use `source ~/.zshrc` (or the appropriate entry point) to verify the changes.
+- After making changes to shell configurations, check the syntax with `zsh -n <file>`, then use `source ~/.zshrc` to verify the changes. Removed aliases and variables only disappear in a new shell.
 - Ensure that symlinks are correctly created and pointing to the intended files in this repository.
 
 ## Common Recipes
-
 
 ### Adding a Zellij Layout
 
@@ -61,9 +76,16 @@ This repository manages personal dotfiles using **GNU Stow**. All configurations
          }
      }
      ```
-3. codium is also launched in one of the panes on startup.
+3. Launch codium in one of the panes on startup, unless the layout only runs services (e.g., `fullstack.kdl`) or needs another IDE (e.g., `timerapp.kdl`).
 4. Add an alias to `zsh/.zsh/bash_aliases` for easy access:
    ```shell
    alias my-layout='zellij --layout my-layout'
    ```
-5. Ask if I want to make git commit with the changes.
+5. No re-stow is needed when `~/.config/zellij` is a symlink to this repository.
+6. Ask if I want to make git commit with the changes.
+
+### Removing a Zellij Layout
+
+1. Delete the `.kdl` file from `zellij/.config/zellij/layouts/`.
+2. Remove its alias from `zsh/.zsh/bash_aliases`.
+3. Ask if I want to make git commit with the changes.
