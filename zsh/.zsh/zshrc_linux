@@ -17,12 +17,6 @@ source ~/.zsh/shellrc
 # Common alias across all my systems
 source ~/.zsh/bash_aliases 
 
-# My autocompletions
-# . ~/.zsh/completion/dplus 
-# . ~/.zsh/challenge_checker-compete.sh
-
-# Used asdf
-. $HOME/.asdf/asdf.sh
 
 
 # Pyenv
