@@ -1,0 +1,8 @@
+layout {
+    pane split_direction="vertical" {
+        pane cwd="/home/mukund/workarea/getforj/core/teebox-fit-app" name="fitter-app"
+        pane cwd="/home/mukund/workarea/getforj/core/teebox-fit-app" name="terminal" command="zsh" {
+            args "-c" "codium . && exec zsh"
+        }
+    }
+}
