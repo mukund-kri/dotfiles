@@ -25,9 +25,6 @@ source ~/.zsh/bash_aliases
 #eval "$(pyenv init -)"
 
 
-### swift
-# export PATH=/opt/infrastructure/swift/swift/usr/bin:$PATH
-
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 #export SDKMAN_DIR="$HOME/.sdkman"
 #[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
@@ -42,3 +39,7 @@ export NVM_DIR="$HOME/.nvm"
 export GRADLE_HOME=/opt/infrastructure/build/gradle
 
 export PATH=$PATH:$GRADLE_HOME/bin
+
+## Flutter + Dart
+export PATH="$PATH:/home/mukund/.local/framework/flutter/flutter/bin"
+export CHROME_EXECUTABLE=/usr/bin/google-chrome-stable
