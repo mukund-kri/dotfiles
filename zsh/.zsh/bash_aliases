@@ -30,6 +30,7 @@ alias test-tm-subscription='zellij --layout test-tm-subscription'
 alias sim-stack-userapp='zellij --layout sim-stack-userapp'
 alias forj-core='zellij --layout forj-core'
 alias fitterapp='zellij --layout fitterapp'
+alias quickshell='zellij --layout quickshell'
 
 
 
