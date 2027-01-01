@@ -5,6 +5,7 @@ This repository manages personal dotfiles using **GNU Stow**. All configurations
 ## Core Mandates
 1. Layout in this project refers to zellij layouts
 2. Look in the zellij/ folder for zellij layouts (`zellij/.config/zellij/layouts/`)
+3. This is a personal repository; pushing directly to `main` is OK.
 
 ### Packages
 
@@ -76,7 +77,7 @@ On the Linux machine only `zsh` and `zellij` are currently stowed. `~/.gitconfig
          }
      }
      ```
-3. Launch codium in one of the panes on startup, unless the layout only runs services (e.g., `fullstack.kdl`) or needs another IDE (e.g., `timerapp.kdl`).
+3. Launch codium in one of the panes on startup, unless the layout only runs services (e.g., `fullstack.kdl`) or needs another IDE (e.g., `timerapp-flutter.kdl`).
 4. Add an alias to `zsh/.zsh/bash_aliases` for easy access:
    ```shell
    alias my-layout='zellij --layout my-layout'

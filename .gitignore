@@ -6,3 +6,7 @@
 .localrc
 .env
 *.pem
+
+
+# Emacs temp files
+*~

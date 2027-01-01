@@ -1,0 +1,8 @@
+layout {
+    pane split_direction="vertical" {
+        pane cwd="/home/mukund/workarea/tools/timerapp/flutter" name="timerapp-flutter" command="zsh" {
+            args "-c" "~/.local/bin/studio . > /dev/null 2>&1 & exec zsh"
+        }
+        pane cwd="/home/mukund/workarea/tools/timerapp/flutter" name="timerapp-flutter-aux"
+    }
+}
